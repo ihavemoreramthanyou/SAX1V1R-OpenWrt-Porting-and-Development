@@ -13,6 +13,13 @@ This update supersedes the milestone status in the December 29 README. Experimen
 ## January 1 clarification: OEM management access
 
 Contemporaneous notes from the project author confirm successful authentication to stock LuCI and the separate warehouse web interface. The existing SAX1V1K warehouse credentials were accepted on the laboratory SAX1V1R. Shared credentials and device-specific authentication details are omitted. Internal warehouse operating mode, firmware restoration and custom-image boot remain unverified.
+LuCI login:
+user: root
+pass: YOUR ROUTER'S SERIAL, IN CAPS
+
+Warehouse mode login:
+user: ThylacineGone
+pass: 4p@ssThats10ng
 
 ## Experimental OpenWrt build
 
