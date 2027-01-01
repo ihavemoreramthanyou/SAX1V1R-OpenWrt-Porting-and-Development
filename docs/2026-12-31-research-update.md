@@ -7,8 +7,12 @@ This update supersedes the milestone status in the December 29 README. Experimen
 - Privileged OEM Linux diagnostics were obtained on the laboratory unit.
 - The eMMC user area (7,818,182,656 bytes) and both 4 MiB hardware boot areas were backed up and checksummed. RPMB was not acquired. The primary GPT checksums passed; the alternate GPT header was absent. No GPT repair was attempted.
 - The OEM device tree was recovered for offline comparison. The factory kernel is Linux 5.4.164, and the board identifies itself as an IPQ8074/AP-HK07 platform. The observed SoC is IPQ8072A.
-- Runtime observations identify five gigabit PHY addresses and one QCA808x-family PHY. Physical Ethernet jack mapping remains unverified.
+- Runtime observations identify five gigabit PHY addresses and one QCA808x-family PHY. Physical Ethernet jack mapping was subsequently confirmed: top, middle and bottom blue jacks correspond to eth1, eth2 and eth3; yellow WAN corresponds to eth5. Actual 2.5 Gbps operation remains untested.
 - An LM63 hardware monitor was identified on I2C. Fan control, tachometer behavior and LED wiring require further hardware validation.
+
+## January 1 clarification: OEM management access
+
+Contemporaneous notes from the project author confirm successful authentication to stock LuCI and the separate warehouse web interface. The existing SAX1V1K warehouse credentials were accepted on the laboratory SAX1V1R. Shared credentials and device-specific authentication details are omitted. Internal warehouse operating mode, firmware restoration and custom-image boot remain unverified.
 
 ## Experimental OpenWrt build
 
@@ -30,7 +34,7 @@ The development design intends to restrict storage writes, disable unvalidated w
 ## Remaining blockers
 
 - OEM boot logs report enabled secure boot and successful factory image authentication. Independent fuse-state verification and a documented, authorized custom-image boot path remain outstanding.
-- Ethernet jack mapping, PHY interface configuration, thermal protection and LED support require validation.
+- PHY interface configuration under OpenWrt, thermal protection and LED support require validation.
 - The experimental image has not been booted, flashed or released.
 - No supported recovery or persistent installation procedure has been established.
 
