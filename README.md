@@ -1,15 +1,17 @@
 [SAX1V1R-OpenWrt-Research-Status.md](https://github.com/user-attachments/files/37000200/SAX1V1R-OpenWrt-Research-Status.md)
 # Sercomm SAX1V1R (Spectrum Wi-Fi 6) — OpenWrt port research status
 
-**Report date:** 2026-12-29  
-**Last bench investigation:** 2026-12-15 (PST)  
-**Status:** Hardware reconnaissance substantially complete; firmware acquisition and custom boot unresolved.
+**Report date:** 2026-12-31  
+**Last bench investigation:** 2026-12-31 (PST)  
+**Status:** Factory backup acquired; experimental OpenWrt FIT built; hardware boot unresolved.
 
 ## Scope
 
 This is an independent investigation of a locally owned Sercomm SAX1V1R for eventual OpenWrt support. It is **not** the Askey SAX1V1K or Sagemcom SAX1V1S. The K is a useful reference because of its related Qualcomm platform and existing OpenWrt support, but its images and board configuration are not interchangeable with the R.
 
-No working OpenWrt image, authenticated maintenance shell, or complete factory firmware backup has been obtained from this SAX1V1R. The factory operating system remains functional.
+A privileged OEM diagnostic session and checksummed eMMC backup have been obtained. An experimental OpenWrt initramfs FIT has been generated and inspected offline, but has not been booted. The factory operating system remains functional.
+
+See the [December 31 research update](docs/2026-12-31-research-update.md). Sections 3–6 below retain earlier bench observations as historical context.
 
 ## 1. Hardware
 
@@ -142,25 +144,40 @@ However, the R uses a different U-Boot implementation, a different Linux/BusyBox
 
 **Do not cross-flash SAX1V1K images or execute K-specific installation procedures on the R.**
 
-## 7. OpenWrt port milestones
+## 7. December 31 hardware and firmware findings
+
+| Physical jack | OEM interface | Datapath | PHY address | Advertised maximum |
+|---|---|---|---|---|
+| Top blue (nearest reset) | eth1 | DP2 | 0x01 | 1 Gbps |
+| Middle blue | eth2 | DP3 | 0x02 | 1 Gbps |
+| Bottom blue | eth3 | DP4 | 0x03 | 1 Gbps |
+| Yellow WAN | eth5 | DP6 | 0x1c | 2.5 Gbps |
+
+Jack mapping was tested with a TP-Link RE605X as link partner. DP1 and DP5 were administratively down and have no identified physical jack. Actual 2.5 Gbps operation and internal SerDes configuration remain untested.
+
+The OEM uses Open vSwitch 2.12.0 (schema 8.0.0), OpenSync and Qualcomm NSS. Both APPSBL copies are identical 640 KiB ARM32 ELF images, SHA-256 `5c31c177b794e6a2bd9276a1af19cca0c15dc674f9864c0fab4bea9d5099265e`. The saved OEM kernel configuration confirms standard kexec is disabled.
+
+The eMMC user area and both hardware boot areas were backed up; RPMB was not acquired. The experimental Linux 6.18.67 initramfs FIT is 9,214,900 bytes and has not been booted or flashed. Final filesystem metadata and safety measures require validation. No supported custom-image boot path is established.
+
+## 8. OpenWrt port milestones
 
 | Milestone | Status |
 |---|---|
 | Major component identification | Substantially complete |
 | UART identification and boot logging | Complete |
 | GPT label inventory | Complete |
-| Factory firmware image | Not acquired |
-| Exact factory DTB | Not acquired |
-| Interactive maintenance console | Unresolved |
-| Device tree and board support | Not validated |
+| Factory firmware backup | Acquired and checksummed |
+| Exact factory DTB | Extracted |
+| Privileged OEM diagnostics | Achieved; U-Boot console unresolved |
+| Device tree and board support | Experimental FIT built; hardware unvalidated |
 | RAM boot of OpenWrt | Not demonstrated |
 | Persistent installation and recovery | Not developed |
 
 The likely OpenWrt target is `qualcommax/ipq807x`, based on the SoC family. That is a candidate target, not evidence that an existing build will boot.
 
-## 8. Next steps / community assistance
+## 9. Next steps / community assistance
 
-The immediate useful milestone is obtaining matching OEM firmware or corresponding GPL source, or arranging a verified read-only eMMC acquisition. An eventual full preservation image should include the user area and both hardware boot partitions, with checksums, expected sizes and acquisition notes. The RPMB region is separate and is not automatically duplicable through ordinary imaging.
+The immediate milestones are offline image validation and obtaining matching GPL source or manufacturer documentation for supported development and recovery. The original eMMC backup must be preserved; RPMB is separate and was not acquired.
 
 Firmware acquisition would help recover board definitions and understand the console behavior, but would not by itself establish a custom-image execution or installation procedure.
 
@@ -175,4 +192,4 @@ I would particularly appreciate help from anyone who has:
 
 Raw factory images, device identifiers, certificates, passwords, and full unredacted provisioning captures are intentionally not included in this public report.
 
-**Project state:** paused pending new firmware or documented recovery evidence. The router and original research captures have been preserved.
+**Project state:** experimental image built; awaiting validation and a documented custom-image boot path. No persistent installation has been developed.
