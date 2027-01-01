@@ -1,7 +1,7 @@
 [SAX1V1R-OpenWrt-Research-Status.md](https://github.com/user-attachments/files/37000200/SAX1V1R-OpenWrt-Research-Status.md)
 # Sercomm SAX1V1R (Spectrum Wi-Fi 6) — OpenWrt port research status
 
-**Report date:** 2026-12-31  
+**Report date:** 2027-01-01  
 **Last bench investigation:** 2026-12-31 (PST)  
 **Status:** Factory backup acquired; experimental OpenWrt FIT built; hardware boot unresolved.
 
@@ -107,13 +107,17 @@ The labels suggest redundant firmware components and two root filesystem slots, 
 | Second UART adapter | FTDI reproduced the missing prompt; not explained solely by the Flipper bridge |
 | Normal versus reset-held boot | Alternate Ethernet/LED initialization observed, but stock signed Linux still boots |
 | Passive Ethernet capture during startup | No confirmed bootloader download or recovery transfer |
-| Local management interface inspection | Web management endpoints exist; warehouse/factory page is authentication-gated; no documented owner maintenance login obtained |
+| Local management interface inspection | Successful authenticated access to stock LuCI and warehouse web interface reported in contemporaneous bench notes |
 | Isolated WAN DHCP | Successful ordinary DHCP address assignment |
 | Isolated DNS and NTP | DNS requests observed; local time synchronization succeeded |
 | Offline SAX1V1K comparison | Shared model classification and OEM components identified; manufacturer-specific differences remain |
-| Firmware acquisition | No complete R image, public matching factory download or authenticated readback path obtained |
+| Firmware acquisition | Complete eMMC user area and both hardware boot areas subsequently acquired and checksummed |
 
-No successful authentication bypass, arbitrary code execution, bootloader shell, firmware upload or custom kernel boot was demonstrated.
+Privileged OEM diagnostics were subsequently achieved. No interactive U-Boot shell, firmware upload or custom kernel boot has been demonstrated.
+
+### OEM web management access (January 1 clarification)
+
+Stock firmware includes LuCI and a separate warehouse servicing web interface. The project author's contemporaneous Reddit notes record successful authentication to both interfaces on the laboratory SAX1V1R, including acceptance of the existing SAX1V1K warehouse credentials. This is evidence of shared servicing authentication across the two variants, not proof of a shared recovery implementation. Use authorized credentials obtained through the manufacturer or service provider; shared passwords and device-specific authentication details are intentionally omitted. Access to the warehouse web interface does not establish that internal warehouse operating mode was activated or that firmware restoration or custom-image boot is supported.
 
 ### Missing serial console
 
